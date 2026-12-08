@@ -72,13 +72,11 @@ void loadData(void)
     if (fp != NULL)
     {
         while (productCount < MAX_PRODUCTS &&
-               fscanf(fp, "%d %49s %lf %d",
+               fscanf(fp, "%d %49s %lf",
                       &products[productCount].productID,
                       products[productCount].name,
                       &products[productCount].basePrice) == 3)
-        
             productCount++;
-        
         fclose(fp);
     }
 
@@ -111,8 +109,6 @@ void loadData(void)
         }
         fclose(fp);
     }
-
-    saveProducts();
 }
 
 void saveUsers(void)
