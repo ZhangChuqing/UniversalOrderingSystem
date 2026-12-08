@@ -10,10 +10,6 @@ void customerMenu(int n)
 {
     int c;
     double amount;
-
-    if (n < 0 || n >= userCount)
-        return;
-
     do
     {
         printf("\n===== CUSTOMER MENU =====\nWelcome, %s!\n", users[n].name);

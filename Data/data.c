@@ -7,30 +7,6 @@ Product products[MAX_PRODUCTS];
 Order orders[MAX_ORDERS];
 int userCount = 0, productCount = 0, orderCount = 0;
 
-static void defaultProducts(void)
-{
-    if (productCount == 0)
-    {
-        products[0].productID = 1;
-        strcpy(products[0].name, "ClassicCheese");
-        products[0].basePrice = 8.00;
-        products[0].available = 1;
-
-        products[1].productID = 2;
-        strcpy(products[1].name, "Pepperoni");
-        products[1].basePrice = 10.00;
-        products[1].available = 1;
-
-        products[2].productID = 3;
-        strcpy(products[2].name, "Vegetarian");
-        products[2].basePrice = 9.00;
-        products[2].available = 1;
-
-        productCount = 3;
-        saveProducts();
-    }
-}
-
 void loadData(void)
 {
     FILE *fp;
@@ -135,7 +111,7 @@ void loadData(void)
         fclose(fp);
     }
 
-    defaultProducts();
+    saveProducts();
 }
 
 void saveUsers(void)
