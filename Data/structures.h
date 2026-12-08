@@ -28,7 +28,6 @@ typedef struct
     int productID;
     char name[MAX_NAME];
     double basePrice;
-    int available;
 } Product;
 
 

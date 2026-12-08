@@ -6,7 +6,7 @@ int findProduct(int id)
 {
     int i;
     for (i = 0; i < productCount; i++)
-        if (products[i].productID == id && products[i].available)
+        if (products[i].productID == id)
             return i;
     return -1;
 }
@@ -16,8 +16,7 @@ void displayProductList(void)
     int i;
     puts("\n========== PIZZA MENU ==========");
     for (i = 0; i < productCount; i++)
-        if (products[i].available)
-            printf("%d. %-20s Base price: $%.2f\n", products[i].productID, products[i].name, products[i].basePrice);
+        printf("%d. %-20s Base price: $%.2f\n", products[i].productID, products[i].name, products[i].basePrice);
     puts("Sizes: 10 / 12 / 14 / 16 inches");
     puts("Crusts: Thin / Regular / Thick");
     puts("Toppings: None / ExtraCheese / Mushroom / Olive");
@@ -44,7 +43,6 @@ void addProduct(void)
         puts("Invalid price.");
         return;
     }
-    p.available = 1;
     products[productCount++] = p;
     saveProducts();
     puts("Pizza added.");
@@ -86,7 +84,6 @@ void deleteProduct(void)
         puts("Product not found.");
         return;
     }
-    products[n].available = 0;
     saveProducts();
     puts("Pizza removed from menu.");
 }

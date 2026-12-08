@@ -14,17 +14,14 @@ static void defaultProducts(void)
         products[0].productID = 1;
         strcpy(products[0].name, "ClassicCheese");
         products[0].basePrice = 8.00;
-        products[0].available = 1;
 
         products[1].productID = 2;
         strcpy(products[1].name, "Pepperoni");
         products[1].basePrice = 10.00;
-        products[1].available = 1;
 
         products[2].productID = 3;
         strcpy(products[2].name, "Vegetarian");
         products[2].basePrice = 9.00;
-        products[2].available = 1;
 
         productCount = 3;
         saveProducts();
@@ -99,9 +96,10 @@ void loadData(void)
                fscanf(fp, "%d %49s %lf %d",
                       &products[productCount].productID,
                       products[productCount].name,
-                      &products[productCount].basePrice,
-                      &products[productCount].available) == 4)
+                      &products[productCount].basePrice) == 3)
+        
             productCount++;
+        
         fclose(fp);
     }
 
@@ -173,9 +171,9 @@ void saveProducts(void)
 
     for (i = 0; i < productCount; i++)
     {
-        fprintf(fp, "%d %s %.2f %d\n",
+        fprintf(fp, "%d %s %.2f\n",
                 products[i].productID, products[i].name,
-                products[i].basePrice, products[i].available);
+                products[i].basePrice);
     }
     fclose(fp);
 }
