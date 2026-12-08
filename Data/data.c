@@ -75,9 +75,10 @@ void loadData(void)
                fscanf(fp, "%d %49s %lf %d",
                       &products[productCount].productID,
                       products[productCount].name,
-                      &products[productCount].basePrice,
-                      &products[productCount].available) == 4)
+                      &products[productCount].basePrice) == 3)
+        
             productCount++;
+        
         fclose(fp);
     }
 
@@ -149,9 +150,9 @@ void saveProducts(void)
 
     for (i = 0; i < productCount; i++)
     {
-        fprintf(fp, "%d %s %.2f %d\n",
+        fprintf(fp, "%d %s %.2f\n",
                 products[i].productID, products[i].name,
-                products[i].basePrice, products[i].available);
+                products[i].basePrice);
     }
     fclose(fp);
 }
