@@ -15,33 +15,70 @@ Product products[MAX_PRODUCTS];
 Order orders[MAX_ORDERS];
 int userCount = 0, productCount = 0, orderCount = 0;
 
-/* Load user data from users.txt into the user array */
+/* Load all persistent records before the menus are displayed. */
 void loadData(void)
 {
     FILE *fp;
-    char line[256];
+    char line[512];
+
+    userCount = productCount = orderCount = 0;
 
     fp = fopen("users.txt", "r");
     if (fp != NULL)
     {
-        /* Read each line until EOF or user storage is full */
         while (userCount < MAX_USERS && fgets(line, sizeof(line), fp) != NULL)
         {
             User u;
-            int fields;
-
-            /* Expected format: ID|username|name|telephone|password|balance|active|membership tier|classic pizza coupons|pepperoni pizza coupons|snack coupons */
-            fields = sscanf(line,
-                            "%d|%19[^|]|%49[^|]|%19[^|]|%19[^|]|%lf|%d|%d|%d|%d|%d",
-                            &u.userID, u.username, u.name, u.telephone,
-                            u.password, &u.balance, &u.active, &u.membershipTier,
-                            &u.classicPizzaCoupons, &u.pepperoniPizzaCoupons,
-                            &u.snackCoupons);
-
-            if (fields == 11) /* Valid record with all 11 fields parsed */
-            {
+            int fields = sscanf(line,
+                "%d|%19[^|]|%49[^|]|%19[^|]|%19[^|]|%lf|%d|%d|%d|%d|%d",
+                &u.userID, u.username, u.name, u.telephone, u.password,
+                &u.balance, &u.active, &u.membershipTier,
+                &u.classicPizzaCoupons, &u.pepperoniPizzaCoupons, &u.snackCoupons);
+            if (fields == 11)
                 users[userCount++] = u;
-            }
+        }
+        fclose(fp);
+    }
+
+    fp = fopen("products.txt", "r");
+    if (fp != NULL)
+    {
+        while (productCount < MAX_PRODUCTS && fgets(line, sizeof(line), fp) != NULL)
+        {
+            Product p;
+            if (sscanf(line, "%d %49s %lf", &p.productID, p.name, &p.basePrice) == 3
+                && p.productID > 0 && p.basePrice >= 0)
+                products[productCount++] = p;
+        }
+        fclose(fp);
+    }
+
+    /* Create the initial menu if the product file is missing or empty. */
+    if (productCount == 0)
+    {
+        const Product defaults[] = {
+            {1, "ClassicCheese", 8.00},
+            {2, "Pepperoni", 10.00},
+            {3, "Vegetarian", 9.00},
+            {4, "fruit", 8.00}
+        };
+        size_t i;
+        for (i = 0; i < sizeof(defaults) / sizeof(defaults[0]); ++i)
+            products[productCount++] = defaults[i];
+        saveProducts();
+    }
+
+    fp = fopen("orders.txt", "r");
+    if (fp != NULL)
+    {
+        while (orderCount < MAX_ORDERS && fgets(line, sizeof(line), fp) != NULL)
+        {
+            Order o;
+            if (sscanf(line, "%d %d %d %49s %29s %d %29s %d %lf %d %lf %29s",
+                       &o.orderID, &o.userID, &o.productID, o.productName,
+                       o.crust, &o.size, o.topping, &o.quantity, &o.unitPrice,
+                       &o.status, &o.totalPaid, o.reward) == 12)
+                orders[orderCount++] = o;
         }
         fclose(fp);
     }

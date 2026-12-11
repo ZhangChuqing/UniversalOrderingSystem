@@ -29,7 +29,7 @@ void customerMenu(int n)
         switch (c)
         {
         case 1:
-            placeOrder(n);
+            displayProductList();
             break;
 
         case 2:

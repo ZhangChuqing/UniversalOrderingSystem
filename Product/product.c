@@ -46,7 +46,7 @@ void addProduct(void)
             maxID = products[i].productID;
     p.productID = maxID + 1;
     printf("Pizza name (one word): ");
-    scanf(" %49[^\n]", p.name);
+    scanf(" %49s", p.name);
     printf("Base price: ");
     if (scanf("%lf", &p.basePrice) != 1 || p.basePrice < 0)  // Validate price input
     {
@@ -72,7 +72,7 @@ void editProduct(void)
         return;
     }
     printf("New name (one word): ");
-    scanf(" %49[^\n]", products[n].name);
+    scanf(" %49s", products[n].name);
     printf("New base price: ");
     if (scanf("%lf", &products[n].basePrice) != 1 || products[n].basePrice < 0)  // Validate updated price
     {
@@ -96,6 +96,10 @@ void deleteProduct(void)
         puts("Product not found.");
         return;
     }
+    /* Compact the array so the selected product is truly removed. */
+    for (int i = n; i < productCount - 1; ++i)
+        products[i] = products[i + 1];
+    --productCount;
     saveProducts();
     puts("Pizza removed from menu.");
 }
