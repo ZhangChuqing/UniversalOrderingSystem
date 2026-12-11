@@ -2,20 +2,27 @@
 #include "../Data/data.h"
 #include "transaction.h"
 
+/*****************************************************
+transaction.c
+Handles wallet balance checking, deposit, membership discount
+calculation, payment processing and balance display.
+*****************************************************/
+
+// Check whether the user has enough balance for the payment
 int checkBalance(int n, double amount)
 {
-    if (n < 0 || n >= userCount || amount < 0)
+    if (n < 0 || n >= userCount || amount < 0)  // Validate user index and non-negative amount
         return 0;
     return users[n].balance >= amount;
 }
 
+// Add fixed top-up amount to user wallet and grant membership benefits
 int depositMoney(int n, double amount)
 {
-    if (n < 0 || n >= userCount)
+    if (n < 0 || n >= userCount)  // Check valid user index
         return 0;
 
-    /* Only the three fixed top-up packages are accepted. */
-    if (amount != (double)(int)amount)
+    if (amount != (double)(int)amount)  // Require integer top-up value
         return 0;
 
     switch ((int)amount)
@@ -50,9 +57,10 @@ int depositMoney(int n, double amount)
     return 1;
 }
 
+// Return discount rate based on user membership tier
 double getMemberDiscount(int n)
 {
-    if (n < 0 || n >= userCount)
+    if (n < 0 || n >= userCount)  // Check valid user index
         return 0.0;
     if (users[n].membershipTier == 3)
         return 0.15;
@@ -62,9 +70,11 @@ double getMemberDiscount(int n)
         return 0.10;
     return 0.0;
 }
+
+// Complete wallet payment if balance is sufficient, show promotion if failed
 int processPayment(int n, double amount)
 {
-    if (!checkBalance(n, amount))
+    if (!checkBalance(n, amount))  // Check balance before deducting
     {
         if (n >= 0 && n < userCount)
             printf("Insufficient balance. Current balance: $%.2f\n", users[n].balance);
@@ -85,8 +95,9 @@ int processPayment(int n, double amount)
     return 1;
 }
 
+// Print the current wallet balance of the selected user
 void displayBalance(int n)
 {
-    if (n >= 0 && n < userCount)
+    if (n >= 0 && n < userCount)  // Only print for valid user
         printf("Current balance: $%.2f\n", users[n].balance);
 }

@@ -6,6 +6,13 @@
 #include "../Transaction/transaction.h"
 #include "customer_ui.h"
 
+/*****************************************************
+customer_ui.c
+Provides the interactive menu interface for logged-in customers,
+including ordering, history checking, account view and top-up.
+*****************************************************/
+
+// Customer main interactive menu loop
 void customerMenu(int n)
 {
     int c;
@@ -16,7 +23,7 @@ void customerMenu(int n)
         puts("1 View menu\n2 Place order\n3 Order history\n4 Account details\n5 Top up / Upgrade membership\n0 Logout");
         printf("Choice: ");
 
-        if (scanf("%d", &c) != 1)
+        if (scanf("%d", &c) != 1)  // Read menu selection input
             return;
 
         switch (c)
@@ -49,16 +56,16 @@ void customerMenu(int n)
             puts("0. Cancel");
             printf("Select package: ");
 
-            if (scanf("%d", &packageChoice) != 1)
+            if (scanf("%d", &packageChoice) != 1)  // Read top-up package option
             {
                 int ch;
-                while ((ch = getchar()) != '\n' && ch != EOF)
+                while ((ch = getchar()) != '\n' && ch != EOF)  // Clear leftover invalid input buffer
                     ;
                 puts("Invalid input. Please enter 0, 1, 2 or 3.");
                 break;
             }
 
-            if (packageChoice == 0)
+            if (packageChoice == 0)  // User cancels top-up
             {
                 puts("Top-up cancelled.");
                 break;
@@ -80,10 +87,10 @@ void customerMenu(int n)
                     break;
             }
 
-            if (packageChoice < 1 || packageChoice > 3)
+            if (packageChoice < 1 || packageChoice > 3)  // Skip deposit for invalid package
                 break;
 
-            if (depositMoney(n, amount))
+            if (depositMoney(n, amount))  // Call deposit function to process top-up
             {
                 printf("Top-up successful. $%.2f added to your wallet.\n", amount);
                 printf("Your current balance is $%.2f.\n", users[n].balance);

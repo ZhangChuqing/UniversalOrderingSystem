@@ -3,44 +3,53 @@
 #include "../Data/data.h"
 #include "user.h"
 
+/*****************************************************
+user.c
+Handles user searching, registration, login, display,
+editing and soft-deactivation for customer accounts.
+*****************************************************/
+
+// Find active user index by user ID, return -1 if not found
 int findUser(int id)
 {
     int i;
     for (i = 0; i < userCount; i++)
-        if (users[i].userID == id && users[i].active)
+        if (users[i].userID == id && users[i].active)  // Match active user with target ID
             return i;
     return -1;
 }
 
+// Find active user index by username, return -1 if not found
 int findUserByUsername(const char username[])
 {
     int i;
     for (i = 0; i < userCount; i++)
-        if (users[i].active && strcmp(users[i].username, username) == 0)
+        if (users[i].active && strcmp(users[i].username, username) == 0)  // Match active user username
             return i;
     return -1;
 }
 
+// Register a new customer account, return userID or -1 on failure
 int registerUser(void)
 {
     User u;
     int i, maxID = 1000;
 
-    if (userCount >= MAX_USERS)
+    if (userCount >= MAX_USERS)  // Check if user array is full
     {
         puts("User list is full.");
         return -1;
     }
 
     for (i = 0; i < userCount; i++)
-        if (users[i].userID > maxID)
+        if (users[i].userID > maxID)  // Find current largest ID to generate new ID
             maxID = users[i].userID;
 
     printf("Choose username (no spaces): ");
     if (scanf(" %19s", u.username) != 1)
         return -1;
 
-    if (findUserByUsername(u.username) >= 0)
+    if (findUserByUsername(u.username) >= 0)  // Check duplicate username
     {
         puts("This username is already taken. Please register with another username.");
         return -1;
@@ -73,6 +82,7 @@ int registerUser(void)
     return u.userID;
 }
 
+// Verify username and password, return user index if valid, -1 otherwise
 int loginUser(void)
 {
     int index;
@@ -93,10 +103,11 @@ int loginUser(void)
     return -1;
 }
 
+// Print full detailed profile of one customer
 void displayUser(int n)
 {
     double discount;
-    if (n < 0 || n >= userCount)
+    if (n < 0 || n >= userCount)  // Check valid user index
         return;
 
     discount = users[n].membershipTier == 3 ? 15.0 :
@@ -116,20 +127,22 @@ void displayUser(int n)
            users[n].snackCoupons);
 }
 
+// Print summary list of all active customers
 void displayUserList(void)
 {
     int i;
     puts("\n--- Customers ---");
     for (i = 0; i < userCount; i++)
-        if (users[i].active)
+        if (users[i].active)  // Only show active accounts
             printf("%d | %s | %s | %s | Balance $%.2f | Tier %d\n",
                    users[i].userID, users[i].username, users[i].name,
                    users[i].telephone, users[i].balance, users[i].membershipTier);
 }
 
+// Update name and telephone for an active customer
 void editUser(int n)
 {
-    if (n < 0 || n >= userCount || !users[n].active)
+    if (n < 0 || n >= userCount || !users[n].active)  // Check valid active user
         return;
     printf("New name: ");
     scanf(" %49[^\n]", users[n].name);
@@ -139,6 +152,7 @@ void editUser(int n)
     puts("Customer updated.");
 }
 
+// Soft delete: mark user as inactive instead of erasing record
 void deleteUser(int n)
 {
     if (n < 0 || n >= userCount || !users[n].active)

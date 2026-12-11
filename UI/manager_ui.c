@@ -5,6 +5,13 @@
 #include "../Statistics/statistics.h"
 #include "manager_ui.h"
 
+/*****************************************************
+manager_ui.c
+Implements the interactive menu for the store manager,
+to manage products, customer accounts, orders and sales reports.
+*****************************************************/
+
+// Main interactive menu loop for store manager
 void managerMenu(void)
 {
     int c, id, n;
@@ -13,7 +20,7 @@ void managerMenu(void)
         puts("\n===== MANAGER MENU =====");
         puts("1 Display menu\n2 Add pizza\n3 Edit pizza\n4 Delete pizza\n5 Display customers\n6 Edit customer\n7 Delete customer\n8 Display orders\n9 Sales statistics\n0 Logout");
         printf("Choice: ");
-        if (scanf("%d", &c) != 1)
+        if (scanf("%d", &c) != 1)  // Read manager menu option
             return;
         switch (c)
         {
@@ -36,7 +43,7 @@ void managerMenu(void)
             printf("Customer ID: ");
             scanf("%d", &id);
             n = findUser(id);
-            if (n >= 0)
+            if (n >= 0)  // Check if target customer exists
                 editUser(n);
             else
                 puts("Customer not found.");
@@ -45,7 +52,7 @@ void managerMenu(void)
             printf("Customer ID: ");
             scanf("%d", &id);
             n = findUser(id);
-            if (n >= 0)
+            if (n >= 0)  // Check if target customer exists
                 deleteUser(n);
             else
                 puts("Customer not found.");
